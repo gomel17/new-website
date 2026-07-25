@@ -10,7 +10,7 @@ sections:
     headingPrefix: "Legalna praca bez"
     headingCrossed: "firmy"
     headingReplacement: "stresu!"
-    body: "Załóż konto, dodaj klienta, wystaw fakturę i wypłać środki natychmiastowo. Bez zbędnej księgowości, bez ZUS-u, w 100% online."
+    body: "Załóż konto, dodaj klienta, wystaw fakturę i wypłać środki natychmiastowo. Bez zbędnej księgowości, bez ZUS-u, w 100% online. 24/7"
     primaryCta: "Dołącz do inkubatora"
     primaryHref: "#"
     magneticNote: "Tylko 299 PLN/msc!"
