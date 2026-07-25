@@ -1,0 +1,41 @@
+---
+/**
+ * Route: /ru (Russian version)
+ *
+ * Same registry pattern as index.astro — fetches Russian content
+ * from the "pages" collection and renders the same section components.
+ */
+import { getEntry } from "astro:content";
+import Layout from "~/layouts/Layout.astro";
+
+import Hero from "~/components/sections/Hero.astro";
+import BentoGrid from "~/components/sections/BentoGrid.astro";
+import HowItWorks from "~/components/sections/HowItWorks.astro";
+import InvoiceMockup from "~/components/sections/InvoiceMockup.astro";
+import Perks from "~/components/sections/Perks.astro";
+import TrustBoard from "~/components/sections/TrustBoard.astro";
+import Pricing from "~/components/sections/Pricing.astro";
+
+const page = await getEntry("pages", "ru");
+if (!page) throw new Error("Missing content: src/content/pages/ru.md");
+
+const { seo, sections } = page.data;
+
+const components: Record<string, any> = {
+  Hero,
+  BentoGrid,
+  HowItWorks,
+  InvoiceMockup,
+  Perks,
+  TrustBoard,
+  Pricing,
+};
+---
+
+<Layout lang="ru" seo={seo}>
+  {sections.map((section: any) => {
+    const Component = components[section.component];
+    if (!Component) return null;
+    return <Component {...section} />;
+  })}
+</Layout>

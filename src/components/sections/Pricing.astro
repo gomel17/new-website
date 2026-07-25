@@ -1,0 +1,78 @@
+---
+interface Props {
+  headingPrefix: string;
+  price: string;
+  headingSuffix: string;
+  body: string;
+  cta: string;
+  ctaHref: string;
+}
+
+const { headingPrefix, price, headingSuffix, body, cta, ctaHref } = Astro.props;
+---
+
+<section class="pricing-section container">
+  <div class="pricing-box">
+    <div class="pricing-heading-wrapper">
+      <h2 class="pricing-heading">
+        {headingPrefix}{" "}
+        <span class="highlight scroll-highlight">{price}</span>{" "}
+        {headingSuffix}
+        {/* Red Star SVG */}
+        <svg class="svg-ink scroll-draw star-svg" viewBox="0 0 50 50">
+          <path d="M 25,5 L 30,20 L 45,20 L 32,30 L 37,45 L 25,35 L 13,45 L 18,30 L 5,20 L 20,20 Z" />
+        </svg>
+      </h2>
+    </div>
+    <p class="pricing-body">{body}</p>
+    <a href={ctaHref} class="btn-main pricing-cta">{cta}</a>
+  </div>
+</section>
+
+<style>
+  .pricing-section {
+    padding: var(--section-padding-lg);
+    text-align: center;
+  }
+
+  .pricing-box {
+    display: inline-block;
+    padding: 60px;
+    background: var(--ui-white);
+    border: 1px solid var(--ui-gray);
+    border-radius: 24px;
+    position: relative;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+  }
+
+  .pricing-heading-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pricing-heading {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    position: relative;
+  }
+
+  .star-svg {
+    position: absolute;
+    top: -20px;
+    right: -60px;
+    width: 60px;
+    height: 60px;
+    transform: rotate(15deg);
+  }
+
+  .pricing-body {
+    font-size: 1.4rem;
+    opacity: 0.8;
+  }
+
+  .pricing-cta {
+    margin-top: 30px;
+  }
+</style>

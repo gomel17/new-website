@@ -1,0 +1,95 @@
+---
+import type { Lang } from "~/data/navigation";
+import { companyInfo, footerColumns, copyright } from "~/data/navigation";
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? "pl";
+const columns = footerColumns[lang];
+const copyrightText = copyright[lang];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 class="footer-brand">{companyInfo.name}</h4>
+        <p class="footer-address">
+          {companyInfo.legalName}<br />
+          {companyInfo.address}<br />
+          {companyInfo.city}
+        </p>
+      </div>
+
+      {columns.map((col) => (
+        <div class="footer-col">
+          <h4>{col.title}</h4>
+          {col.links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-bottom">
+      {copyrightText}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--ui-gray);
+    padding: 80px 0 40px 0;
+    font-size: 0.9rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .footer-brand {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .footer-address {
+    font-size: 0.9rem;
+    color: var(--text-copyright);
+    line-height: 1.6;
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--text-footer);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--corp-navy);
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--ui-gray);
+    padding-top: 20px;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

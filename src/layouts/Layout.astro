@@ -1,0 +1,99 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/caveat/600.css";
+import "@fontsource/caveat/700.css";
+
+import "~/styles/tokens.css";
+import "~/styles/global.css";
+
+import type { Lang } from "~/data/navigation";
+import SEO from "~/components/seo/SEO.astro";
+import WetInkFilter from "~/components/WetInkFilter.astro";
+import Nav from "~/components/Nav.astro";
+import Footer from "~/components/Footer.astro";
+
+interface Props {
+  lang?: Lang;
+  seo: {
+    title: string;
+    description: string;
+    canonical?: string;
+    ogImage?: string;
+    noindex?: boolean;
+  };
+}
+
+const lang: Lang = Astro.props.lang ?? "pl";
+const { seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO {...seo} />
+  </head>
+  <body>
+    {/* Invisible VFX Layer — must be first child of body */}
+    <WetInkFilter />
+
+    <Nav lang={lang} />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    {/* ================================================================
+        VFX SCRIPT — Kinetic Drawing, Highlighter Wipes & Magnetic Physics
+        Inline script: runs once, no React island needed.
+        ================================================================ */}
+    <script>
+      // 1. IntersectionObserver for scroll-triggered ink drawing & highlights
+      const observerOptions = { threshold: 0.3, rootMargin: "0px 0px -50px 0px" };
+
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate-draw");
+            scrollObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".scroll-draw, .scroll-highlight")
+        .forEach((el) => scrollObserver.observe(el));
+
+      // 2. Magnetic Friction Physics (cursor → handwritten elements)
+      const magneticElements = document.querySelectorAll(".magnetic");
+      const triggerDistance = 200;
+
+      document.addEventListener("mousemove", (e) => {
+        magneticElements.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const elCenterX = rect.left + rect.width / 2;
+          const elCenterY = rect.top + rect.height / 2;
+
+          const distX = e.clientX - elCenterX;
+          const distY = e.clientY - elCenterY;
+          const distance = Math.hypot(distX, distY);
+
+          if (distance < triggerDistance) {
+            const pullX = distX * 0.1;
+            const pullY = distY * 0.1;
+            (el as HTMLElement).style.transform = `translate(${pullX}px, ${pullY}px)`;
+          } else {
+            (el as HTMLElement).style.transform = "translate(0px, 0px)";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

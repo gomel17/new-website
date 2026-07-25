@@ -1,0 +1,141 @@
+/* ==========================================================================
+   GLOBAL STYLES — umowa.io
+   Resets, shared VFX utilities, and responsive overrides.
+   ========================================================================== */
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--cloud-white);
+  color: var(--corp-navy);
+  font-family: var(--font-machine);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Container ---- */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  position: relative;
+}
+
+/* ==========================================================================
+   VANDALISM UTILITIES — Mix-Blend-Mode, Fonts, & VFX
+   ========================================================================== */
+
+/* --- Handwritten Sharpie Annotations --- */
+.vandalism {
+  position: absolute;
+  font-family: var(--font-human);
+  color: var(--sharpie-red);
+  line-height: 1;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  font-size: 1.8rem;
+}
+
+/* --- Magnetic Friction (JS-driven transform) --- */
+.magnetic {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  pointer-events: auto;
+}
+
+/* --- Yellow Highlighter Wipe --- */
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--corp-navy);
+  font-weight: bold;
+}
+.highlight::before {
+  content: '';
+  position: absolute;
+  top: 2px; bottom: 2px; left: -4px; right: -4px;
+  background-color: var(--neon-yellow);
+  mix-blend-mode: multiply;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.highlight.animate-draw::before {
+  transform: scaleX(1);
+}
+
+/* --- SVG Kinetic Drawing (Wet Ink Bleed) --- */
+.svg-ink {
+  position: absolute;
+  pointer-events: none;
+  z-index: 99;
+  mix-blend-mode: multiply;
+  overflow: visible;
+}
+.svg-ink path {
+  stroke: var(--sharpie-red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: url(#wet-ink-bleed);
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+}
+.svg-ink circle {
+  stroke: var(--sharpie-red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: url(#wet-ink-bleed);
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+}
+.svg-ink.animate-draw path,
+.svg-ink.animate-draw circle {
+  animation: drawInk 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+}
+@keyframes drawInk {
+  to { stroke-dashoffset: 0; }
+}
+
+/* --- Physical CSS Masking Tape --- */
+.tape {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.05);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+}
+
+/* --- CTA Button --- */
+.btn-main {
+  display: inline-block;
+  background: var(--corp-navy);
+  color: var(--cloud-white);
+  padding: 16px 32px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -10px rgba(10,15,28,0.4);
+  transition: transform 0.3s;
+  font-family: var(--font-machine);
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+}
+.btn-main:hover { transform: translateY(-2px); }
+
+/* ==========================================================================
+   RESPONSIVE OVERRIDES
+   ========================================================================== */
+@media (max-width: 900px) {
+  .container { padding: 0 20px; }
+}

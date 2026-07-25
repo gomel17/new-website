@@ -1,0 +1,90 @@
+---
+interface Partner {
+  name: string;
+  rotation: string;
+  bg?: string;
+  fontFamily?: string;
+  tape?: {
+    width: string;
+    height: string;
+    position: string;
+    rotation: string;
+  };
+}
+
+interface Props {
+  heading: string;
+  partners: Partner[];
+}
+
+const { heading, partners } = Astro.props;
+---
+
+<section class="trust-section container">
+  <h2>{heading}</h2>
+  <div class="review-board">
+    {partners.map((partner) => (
+      <div
+        class="review-card"
+        style={`transform: ${partner.rotation};${partner.bg ? ` background: ${partner.bg};` : ""}${partner.fontFamily ? ` font-family: ${partner.fontFamily};` : ""}`}
+      >
+        {partner.tape && (
+          <div
+            class="tape"
+            style={`${partner.tape.position} width: ${partner.tape.width}; height: ${partner.tape.height};`}
+          />
+        )}
+        <h4 class="partner-name">{partner.name}</h4>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .trust-section {
+    padding: var(--section-padding-lg);
+  }
+
+  .trust-section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+
+  .review-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .review-card {
+    background: var(--ui-white);
+    padding: 30px;
+    border: 1px solid var(--ui-gray);
+    box-shadow: 3px 6px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .review-card:hover {
+    transform: scale(1.05) rotate(0deg) translateZ(20px) !important;
+    z-index: 20;
+    box-shadow: 10px 20px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .partner-name {
+    font-size: 1.4rem;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 900px) {
+    .review-board {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+interface Perk {
+  emoji: string;
+  label: string;
+  rotation: string;
+}
+
+interface Props {
+  heading: string;
+  perks: Perk[];
+}
+
+const { heading, perks } = Astro.props;
+---
+
+<section class="perks-section">
+  <div class="container perks-grid">
+    <div>
+      <h3 class="perks-heading">{heading}</h3>
+      {perks.map((perk) => (
+        <div class="torn-paper" style={`transform: ${perk.rotation};`}>
+          <div class="tape torn-tape" />
+          {perk.emoji} {perk.label}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .perks-section {
+    padding: var(--section-padding);
+    background: var(--ui-gray-light);
+    border-top: 1px solid var(--ui-gray);
+    border-bottom: 1px solid var(--ui-gray);
+  }
+
+  .perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .perks-heading {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .torn-paper {
+    background: var(--ui-white);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.05);
+    position: relative;
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  .torn-tape {
+    width: 40px;
+    height: 15px;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+  }
+
+  @media (max-width: 900px) {
+    .perks-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+/**
+ * Route: / (index)
+ *
+ * Registry pattern: imports all section components, fetches content from
+ * the "pages" collection, maps component names → imported components,
+ * and renders the ordered sections list. Logic only — no copy.
+ */
+import { getEntry } from "astro:content";
+import Layout from "~/layouts/Layout.astro";
+
+import Hero from "~/components/sections/Hero.astro";
+import BentoGrid from "~/components/sections/BentoGrid.astro";
+import HowItWorks from "~/components/sections/HowItWorks.astro";
+import InvoiceMockup from "~/components/sections/InvoiceMockup.astro";
+import Perks from "~/components/sections/Perks.astro";
+import TrustBoard from "~/components/sections/TrustBoard.astro";
+import Pricing from "~/components/sections/Pricing.astro";
+
+const page = await getEntry("pages", "index");
+if (!page) throw new Error("Missing content: src/content/pages/index.md");
+
+const { seo, sections } = page.data;
+
+const components: Record<string, any> = {
+  Hero,
+  BentoGrid,
+  HowItWorks,
+  InvoiceMockup,
+  Perks,
+  TrustBoard,
+  Pricing,
+};
+---
+
+<Layout lang="pl" seo={seo}>
+  {sections.map((section: any) => {
+    const Component = components[section.component];
+    if (!Component) return null;
+    return <Component {...section} />;
+  })}
+</Layout>

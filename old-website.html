@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>umowa.io | Inkubator Przedsiębiorczości</title>
+    
+    <!-- Pristine SaaS Font (Inter) & Human Handwriting (Caveat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & ELITE VFX RULES (From Template)
+           ========================================================================== */
+        :root {
+            --cloud-white: #F9FAFB;
+            --corp-navy: #0A0F1C;
+            --ui-gray: #E2E8F0;
+            --ui-gray-light: #F1F5F9;
+            --ui-white: #FFFFFF;
+            
+            --sharpie-red: #E11D48;
+            --neon-yellow: #EAB308;
+            
+            --font-machine: 'Inter', sans-serif;
+            --font-human: 'Caveat', cursive;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--cloud-white);
+            color: var(--corp-navy);
+            font-family: var(--font-machine);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        /* --- VANDALISM UTILITIES (Mix-Blend-Mode & Fonts) --- */
+        .vandalism {
+            position: absolute;
+            font-family: var(--font-human);
+            color: var(--sharpie-red);
+            line-height: 1;
+            z-index: 100;
+            pointer-events: none;
+            mix-blend-mode: multiply; /* Physical ink bleed */
+            opacity: 0.9;
+            font-size: 1.8rem;
+        }
+
+        .magnetic {
+            display: inline-block;
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform;
+            pointer-events: auto;
+        }
+
+        /* --- YELLOW HIGHLIGHTER WIPE --- */
+        .highlight {
+            position: relative;
+            display: inline-block;
+            color: var(--corp-navy);
+            font-weight: bold;
+        }
+        .highlight::before {
+            content: '';
+            position: absolute;
+            top: 2px; bottom: 2px; left: -4px; right: -4px;
+            background-color: var(--neon-yellow);
+            mix-blend-mode: multiply;
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .highlight.animate-draw::before {
+            transform: scaleX(1);
+        }
+
+        /* --- SVG KINETIC DRAWING (Wet Ink Bleed) --- */
+        .svg-ink {
+            position: absolute;
+            pointer-events: none;
+            z-index: 99;
+            mix-blend-mode: multiply;
+            overflow: visible;
+        }
+        .svg-ink path {
+            stroke: var(--sharpie-red);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            filter: url(#wet-ink-bleed); 
+            stroke-dasharray: 1500;
+            stroke-dashoffset: 1500;
+        }
+        .svg-ink.animate-draw path {
+            animation: drawInk 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+        @keyframes drawInk { to { stroke-dashoffset: 0; } }
+
+        /* --- PHYSICAL CSS MASKING TAPE --- */
+        .tape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.05);
+            backdrop-filter: blur(2px);
+            z-index: 10;
+        }
+
+        /* ==========================================================================
+           2. SECTIONS: HEADER TO FOOTER
+           ========================================================================== */
+        
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 90px; border-bottom: 1px solid var(--ui-gray);
+            font-size: 0.95rem; font-weight: 500;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; text-decoration: none; color: var(--corp-navy); }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-links a, .nav-actions a { color: var(--corp-navy); text-decoration: none; opacity: 0.8; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-actions a:hover { opacity: 1; }
+        .nav-actions { display: flex; gap: 20px; align-items: center; }
+        .btn-small { border: 1px solid var(--corp-navy); padding: 8px 16px; border-radius: 6px; font-weight: 600; }
+
+        .hero {
+            padding: 80px 0;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+        }
+        .hero-text h1 {
+            font-size: 4rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
+            margin-bottom: 24px; text-wrap: balance; position: relative;
+        }
+        .hero-text p { font-size: 1.2rem; opacity: 0.8; margin-bottom: 40px; max-width: 480px; }
+        
+        .btn-main {
+            display: inline-block; background: var(--corp-navy); color: var(--cloud-white);
+            padding: 16px 32px; font-weight: 600; border-radius: 8px; text-decoration: none;
+            box-shadow: 0 10px 25px -10px rgba(10,15,28,0.4);
+            transition: transform 0.3s;
+        }
+        .btn-main:hover { transform: translateY(-2px); }
+
+        .hero-stats { position: relative; }
+        .stat-polaroid {
+            background: var(--ui-white); padding: 20px; border-radius: 4px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            position: absolute; border: 1px solid var(--ui-gray);
+            font-weight: 600; transform-style: preserve-3d; transition: transform 0.4s;
+        }
+        .stat-polaroid:hover { transform: translateY(-10px) rotateX(10deg); z-index: 50; }
+        
+        .stat-1 { top: 0; left: 20px; transform: rotate(-4deg); }
+        .stat-2 { top: 80px; right: 0px; transform: rotate(6deg); }
+        .stat-3 { top: 160px; left: 60px; transform: rotate(-2deg); }
+        .stat-4 { bottom: -20px; right: 40px; transform: rotate(8deg); }
+
+        .bento-section { padding: 80px 0; }
+        .bento-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px;
+        }
+        .bento-card {
+            background: var(--ui-white); padding: 40px; border-radius: 16px;
+            border: 1px solid var(--ui-gray); font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            position: relative;
+        }
+        .bento-card h3 { margin-bottom: 12px; font-size: 1.4rem; }
+
+        .value-props { padding: 80px 0; display: flex; flex-direction: column; gap: 80px; }
+        .prop-block { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .prop-block.reverse { grid-template-columns: 1fr 1fr; direction: rtl; }
+        .prop-block.reverse > * { direction: ltr; }
+        .prop-ui { background: var(--ui-white); height: 300px; border-radius: 16px; border: 1px solid var(--ui-gray); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05); }
+
+        .perks-section { padding: 80px 0; background: var(--ui-gray-light); border-top: 1px solid var(--ui-gray); border-bottom: 1px solid var(--ui-gray); }
+        .perks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .torn-paper {
+            background: var(--ui-white); padding: 20px; margin-bottom: 16px;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.05); position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .how-it-works { padding: 100px 0; position: relative; }
+        .step-list { max-width: 600px; margin: 40px auto; position: relative; }
+        .step-item { background: var(--ui-white); padding: 30px; margin-bottom: 24px; border: 1px solid var(--ui-gray); border-radius: 12px; z-index: 2; position: relative; }
+        .thread-svg { position: absolute; top: 0; left: -100px; width: 200px; height: 100%; z-index: 1; }
+
+        .reviews { padding: 100px 0; }
+        .review-board {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px;
+        }
+        .review-card {
+            background: var(--ui-white); padding: 30px; border: 1px solid var(--ui-gray);
+            box-shadow: 3px 6px 15px rgba(0,0,0,0.05); position: relative;
+            transform-style: preserve-3d; transition: transform 0.4s; cursor: pointer;
+        }
+        .review-card:hover { transform: scale(1.05) rotate(0deg) translateZ(20px) !important; z-index: 20; box-shadow: 10px 20px 30px rgba(0,0,0,0.1); }
+        .review-card:nth-child(1) { transform: rotate(-2deg); }
+        .review-card:nth-child(2) { transform: rotate(3deg); background: #FFFBEB; } 
+        .review-card:nth-child(3) { transform: rotate(-4deg); font-family: 'Courier New', monospace; } 
+        .review-card:nth-child(4) { transform: rotate(1deg); background: #F0FDF4; }
+
+        .pricing { padding: 100px 0; text-align: center; }
+        .pricing-box { display: inline-block; padding: 60px; background: var(--ui-white); border: 1px solid var(--ui-gray); border-radius: 24px; position: relative; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05); }
+
+        footer { border-top: 1px solid var(--ui-gray); padding: 80px 0 40px 0; font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 60px; }
+        .footer-col h4 { margin-bottom: 20px; font-weight: 600; }
+        .footer-col a { display: block; color: #555; text-decoration: none; margin-bottom: 10px; }
+        .footer-col a:hover { color: var(--corp-navy); text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .hero, .bento-grid, .prop-block, .prop-block.reverse, .perks-grid, .review-board, .polaroid-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { min-height: 400px; }
+            .nav-links, .nav-actions { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG FILTER: WET INK BLEED -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true">
+        <filter id="wet-ink-bleed">
+            <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" />
+            <feGaussianBlur stdDeviation="0.5" />
+        </filter>
+    </svg>
+
+    <!-- SECTION 1: HEADER -->
+    <header class="container">
+        <a href="#" class="logo">umowa.io</a>
+        <nav class="nav-links">
+            <a href="#">Inkubator online</a>
+            <a href="#">Baza wiedzy</a>
+            <a href="#">Kim jesteśmy?</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="#" style="font-weight: 600; color: var(--corp-navy); text-decoration: none;">PL / RU</a>
+            <a href="#" class="btn-small">Zapisz się na waitlistę</a>
+        </div>
+    </header>
+
+    <!-- SECTION 2: HERO -->
+    <section class="hero container">
+        <div class="hero-text">
+            <h1>
+                Legalna praca bez
+                <span style="position: relative; display: inline-block; color: #94A3B8;">
+                    firmy
+                    <!-- Kinetic Red Cross-out -->
+                    <svg class="svg-ink scroll-draw" viewBox="0 0 100 30" style="top:50%; left:-10%; width:120%; height:30px; transform:translateY(-50%);">
+                        <path d="M0,20 L30,5 L70,25 L100,5" />
+                    </svg>
+                    <!-- Human Correction -->
+                    <span class="vandalism" style="top: -45px; right: -25px; transform: rotate(6deg); font-size: 4.5rem;">stresu!</span>
+                </span>
+            </h1>
+            <p>Załóż konto, dodaj klienta, wystaw fakturę i wypłać środki natychmiastowo. Bez zbędnej księgowości, bez ZUS-u, w 100% online.</p>
+            
+            <div style="position: relative; display: inline-block; margin-top: 20px;">
+                <a href="#" class="btn-main">Dołącz do inkubatora</a>
+                
+                <!-- Magnetic Note -->
+                <div class="magnetic" style="position: absolute; top: -15px; right: -220px;">
+                    <div class="vandalism" style="position: relative; transform: rotate(-6deg); display: flex; align-items: center; width: 250px;">
+                        <svg class="svg-ink scroll-draw" viewBox="0 0 80 50" style="width: 50px; height: 30px; position: relative; top: 10px; transform: scaleX(-1);">
+                            <path d="M10,40 Q40,10 70,25 M60,15 L70,25 L55,35" />
+                        </svg>
+                        Tylko 299 PLN/msc!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-polaroid stat-1">
+                <div class="tape" style="width: 60px; height: 20px; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);"></div>
+                🕒 Dostępny 24/7
+            </div>
+            <div class="stat-polaroid stat-2">
+                <div class="tape" style="width: 50px; height: 20px; top: -10px; left: 10px; transform: rotate(15deg);"></div>
+                💸 Natychmiastowe wypłaty
+            </div>
+            <div class="stat-polaroid stat-3" style="background: #FFFBEB;">
+                <div class="tape" style="width: 70px; height: 20px; top: -10px; left: 30%; transform: rotate(-5deg);"></div>
+                ₿ Płatności w Krypto (USDT)
+            </div>
+            <div class="stat-polaroid stat-4">
+                <div class="tape" style="width: 40px; height: 15px; top: -5px; right: 20px; transform: rotate(45deg);"></div>
+                🛡️ Bezpieczny proces zmiany
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: BENTO GRID -->
+    <section class="bento-section container">
+        <h2>Inkubator przemyślany na nowo</h2>
+        <div class="bento-grid">
+            <div class="bento-card">
+                <h3>Pełna obsługa 24/7</h3>
+                <p>Faktury, płatności, bilansy oraz wypłaty dostępne są w każdej chwili w naszym panelu.</p>
+            </div>
+            <div class="bento-card">
+                <h3>Momentalne wypłaty</h3>
+                <p>Automatyczne wypłaty jednym kliknięciem – <span class="highlight scroll-highlight">bez zbędnych formalności</span>, bezpośrednio na Twoje konto.</p>
+            </div>
+            <div class="bento-card">
+                <h3>
+                    Płatności w Krypto
+                    <!-- Magnetic Vandalism Annotation -->
+                    <div class="magnetic" style="position: absolute; right: 20px; top: -10px;">
+                        <div class="vandalism" style="position: relative; transform: rotate(8deg); width: 140px; text-align: center;">
+                            USDT wspierane!
+                            <svg class="svg-ink scroll-draw" viewBox="0 0 50 50" style="width: 30px; height: 30px; margin: 0 auto; display: block; transform: rotate(90deg);">
+                                <path d="M25,5 L25,45 M15,35 L25,45 L35,35" />
+                            </svg>
+                        </div>
+                    </div>
+                </h3>
+                <p>Rozliczaj zlecenia z zagranicznymi klientami płynnie i anonimowo.</p>
+            </div>
+            <div class="bento-card">
+                <h3>Legalizacja bez stresu</h3>
+                <p>Wysyłamy wszystkie dokumenty niezbędne do legalizacji pobytu obcokrajowców.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: HOW IT WORKS (The Thread) -->
+    <section class="how-it-works container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Proces - Prosty oraz przejrzysty</h2>
+        
+        <div class="step-list">
+            <!-- The Continuous Red Thread SVG -->
+            <svg class="thread-svg svg-ink scroll-draw" viewBox="0 0 200 450" preserveAspectRatio="none">
+                <path d="M 150,50 C 50,100 0,150 100,200 C 200,250 150,300 50,350 C -50,400 150,450 150,450" />
+            </svg>
+
+            <div class="step-item">
+                <h3>1. Szybka rejestracja</h3>
+                <p>Formularz ze zdalną weryfikacją tożsamości online.</p>
+            </div>
+            <div class="step-item">
+                <h3>2. Dodanie klientów</h3>
+                <p>Wystawianie oraz wysłanie faktur w mgnieniu oka z naszego panelu.</p>
+            </div>
+            <div class="step-item">
+                <h3>3. Otrzymanie środków</h3>
+                <p>Płatności od klientów oraz wypłaty w PLN, EUR, USD oraz USDT.</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; position: relative;">
+                <a href="#" class="btn-main">Rozpocznij teraz</a>
+                <!-- Smiley Face Doodle -->
+                <div class="magnetic" style="position: absolute; right: 0; top: 10px;">
+                    <div class="vandalism" style="transform: rotate(15deg);">
+                        <svg class="svg-ink scroll-draw" viewBox="0 0 50 50" style="width: 50px; height: 50px;">
+                            <circle cx="25" cy="25" r="20" />
+                            <circle cx="18" cy="20" r="2" fill="var(--sharpie-red)" />
+                            <circle cx="32" cy="20" r="2" fill="var(--sharpie-red)" />
+                            <path d="M 15,30 Q 25,40 35,30" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE INVOICE MOCKUP (Prop Block) -->
+    <section class="value-props container" style="padding-top: 20px;">
+        <div class="prop-block">
+            <!-- Glass/UI Mockup -->
+            <div class="prop-ui" style="padding: 30px; position: relative;">
+                <div style="font-size: 0.8rem; text-transform: uppercase; color: #888; border-bottom: 1px solid var(--ui-gray); padding-bottom: 15px; margin-bottom: 20px;">
+                    Faktura // Podgląd
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px; font-weight: 500;">
+                    <span>Kontrahent</span>
+                    <span style="color: #888;">Remote Client Inc.</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px; font-weight: 500;">
+                    <span>Zarządzanie VAT</span>
+                    <span class="highlight scroll-highlight">Automatyczne</span>
+                </div>
+                
+                <div style="border-top: 1px solid var(--ui-gray); margin-top: 30px; padding-top: 20px; font-weight: bold; font-size: 1.2rem; display: flex; justify-content: space-between;">
+                    <span>Kwota netto</span>
+                    <span style="position: relative;">
+                        4,250 PLN
+                        <!-- Red Circle Annotation -->
+                        <svg class="svg-ink scroll-draw" viewBox="0 0 100 50" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-5deg); width: 140%; height: 180%;">
+                            <path d="M 50,5 C 85,5 95,20 95,25 C 95,35 80,45 50,45 C 15,45 5,35 5,25 C 5,10 30,5 50,5 Z" />
+                        </svg>
+                        <div class="magnetic" style="position: absolute; top: -30px; right: -180px;">
+                            <div class="vandalism" style="transform: rotate(4deg); width: 150px; font-size: 1.5rem;">
+                                Twoja kasa!
+                                <svg class="svg-ink scroll-draw" viewBox="0 0 100 100" style="width: 50px; height: 50px; position: absolute; left: -40px; top: 10px;">
+                                    <path d="M90,10 Q50,40 10,90 M30,85 L10,90 L20,70" />
+                                </svg>
+                            </div>
+                        </div>
+                    </span>
+                </div>
+            </div>
+            
+            <div style="position: relative;">
+                <h2>Inkubator stworzony przez ekspertów.</h2>
+                <p>Jako twórcy platformy payrolling.io postanowiliśmy wykorzystać nasze doświadczenie, aby stworzyć najbardziej przyjazny i technologicznie zaawansowany inkubator w Polsce.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: PERKS (Torn Paper) -->
+    <section class="perks-section">
+        <div class="container perks-grid">
+            <div>
+                <h3 style="margin-bottom: 20px;">Dla kogo jest umowa.io?</h3>
+                <div class="torn-paper">
+                    <div class="tape" style="width: 40px; height: 15px; top: -5px; left: 50%; transform: translateX(-50%) rotate(2deg);"></div>
+                    💻 Programiści B2B
+                </div>
+                <div class="torn-paper" style="transform: rotate(1deg);">
+                    <div class="tape" style="width: 40px; height: 15px; top: -5px; left: 50%; transform: translateX(-50%) rotate(-4deg);"></div>
+                    🎨 Twórcy i Freelancerzy
+                </div>
+                <div class="torn-paper" style="transform: rotate(-2deg);">
+                    <div class="tape" style="width: 40px; height: 15px; top: -5px; left: 50%; transform: translateX(-50%) rotate(1deg);"></div>
+                    🌍 Obcokrajowcy w Polsce
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: EVIDENCE BOARD (Zaufali nam) -->
+    <section class="reviews container">
+        <h2>Zaufali nam</h2>
+        <div class="review-board" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="review-card" style="text-align: center;">
+                <div class="tape" style="width: 60px; height: 20px; top: -10px; left: 50%; transform: translateX(-50%) rotate(2deg);"></div>
+                <h4 style="font-size: 1.4rem; color: #888;">Remote Expert</h4>
+            </div>
+            <div class="review-card" style="background: #FFFBEB; text-align: center;">
+                <div class="tape" style="width: 50px; height: 15px; top: -5px; right: 10px; transform: rotate(45deg);"></div>
+                <h4 style="font-size: 1.4rem; color: #888;">MyTu</h4>
+            </div>
+            <div class="review-card" style="font-family: 'Courier New', monospace; text-align: center;">
+                <h4 style="font-size: 1.4rem; color: #888;">WeTax</h4>
+            </div>
+            <div class="review-card" style="text-align: center;">
+                <div class="tape" style="width: 80px; height: 20px; top: -10px; left: 20px; transform: rotate(-5deg);"></div>
+                <h4 style="font-size: 1.4rem; color: #888;">e100</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: PRICING -->
+    <section class="pricing container">
+        <div class="pricing-box">
+            <div style="position: relative; display: inline-block;">
+                <h2 style="font-size: 3rem; margin-bottom: 20px;">
+                    Tylko <span class="highlight scroll-highlight">299,- PLN</span> miesięcznie
+                    <!-- Red Star SVG -->
+                    <svg class="svg-ink scroll-draw" viewBox="0 0 50 50" style="position:absolute; top:-20px; right:-60px; width:60px; height:60px; transform:rotate(15deg);">
+                        <path d="M 25,5 L 30,20 L 45,20 L 32,30 L 37,45 L 25,35 L 13,45 L 18,30 L 5,20 L 20,20 Z" />
+                    </svg>
+                </h2>
+            </div>
+            <p style="font-size: 1.4rem;">Żadnych ukrytych opłat. Przejrzyste warunki dla każdego freelancera.</p>
+            <a href="#" class="btn-main" style="margin-top: 30px;">Zapisz się</a>
+        </div>
+    </section>
+
+    <!-- SECTION 9: FOOTER -->
+    <footer class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="font-size: 1.4rem; margin-bottom: 10px;">umowa.io</h4>
+                <p style="font-size: 0.9rem; color: #666;">
+                    incorpme Sp. z o.o.<br>
+                    ul. Świętojańska 15<br>
+                    15-082 Białystok
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Oferta</h4>
+                <a href="#">Inkubator IT</a>
+                <a href="#">Dla obcokrajowców</a>
+                <a href="#">Cennik</a>
+            </div>
+            <div class="footer-col">
+                <h4>Informacje</h4>
+                <a href="#">Regulamin</a>
+                <a href="#">Polityka prywatności</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <a href="mailto:kontakt@umowa.io">kontakt@umowa.io</a>
+                <a href="tel:+48516370925">+48 516 370 925</a>
+            </div>
+        </div>
+        <div style="border-top: 1px solid var(--ui-gray); padding-top: 20px; color: #888;">
+            © 2026 umowa.io – polski inkubator przedsiębiorczości od założycieli payrolling.io.
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT: KINETIC DRAWING, HIGHLIGHTER WIPES, & MAGNETIC PHYSICS
+         ========================================================================== -->
+    <script>
+        // 1. Intersection Observer for Scroll Animations (Ink Draw & Highlights)
+        const observerOptions = { threshold: 0.3, rootMargin: "0px 0px -50px 0px" };
+        
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-draw');
+                    scrollObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-draw, .scroll-highlight').forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        // 2. Magnetic Friction Physics (Tracks cursor and pulls handwritten elements)
+        const magneticElements = document.querySelectorAll('.magnetic');
+        const triggerDistance = 200; 
+
+        document.addEventListener('mousemove', (e) => {
+            magneticElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const elCenterX = rect.left + rect.width / 2;
+                const elCenterY = rect.top + rect.height / 2;
+                
+                const distX = e.clientX - elCenterX;
+                const distY = e.clientY - elCenterY;
+                const distance = Math.hypot(distX, distY);
+
+                if (distance < triggerDistance) {
+                    const pullX = distX * 0.1;
+                    const pullY = distY * 0.1;
+                    el.style.transform = `translate(${pullX}px, ${pullY}px)`;
+                } else {
+                    el.style.transform = `translate(0px, 0px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

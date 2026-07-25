@@ -1,0 +1,36 @@
+/* ==========================================================================
+   DESIGN TOKENS — umowa.io
+   Single source of truth for all colors, fonts, spacing, and layout values.
+   Components reference these via var(--token-name) — never hardcode hex/rgb.
+   ========================================================================== */
+
+:root {
+  /* ---- The Pristine Base (Machine) ---- */
+  --cloud-white: #F9FAFB;
+  --corp-navy: #0A0F1C;
+  --ui-gray: #E2E8F0;
+  --ui-gray-light: #F1F5F9;
+  --ui-white: #FFFFFF;
+  --text-muted: #94A3B8;
+  --text-dim: #888888;
+  --text-footer: #555555;
+  --text-copyright: #666666;
+
+  /* ---- The Vandalism Layer (Human) ---- */
+  --sharpie-red: #E11D48;
+  --neon-yellow: #EAB308;
+
+  /* ---- Accent Backgrounds ---- */
+  --sticky-warm: #FFFBEB;
+  --sticky-green: #F0FDF4;
+
+  /* ---- Typography ---- */
+  --font-machine: 'Inter', sans-serif;
+  --font-human: 'Caveat', cursive;
+
+  /* ---- Layout ---- */
+  --container-max-width: 1200px;
+  --container-padding: 0 40px;
+  --section-padding: 80px 0;
+  --section-padding-lg: 100px 0;
+}

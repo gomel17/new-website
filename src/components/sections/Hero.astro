@@ -1,0 +1,200 @@
+---
+interface Stat {
+  emoji: string;
+  label: string;
+  rotation: string;
+  position: string;
+  bg?: string;
+  tape: {
+    width: string;
+    height: string;
+    position: string;
+    rotation: string;
+  };
+}
+
+interface Props {
+  headingPrefix: string;
+  headingCrossed: string;
+  headingReplacement: string;
+  body: string;
+  primaryCta: string;
+  primaryHref: string;
+  magneticNote: string;
+  stats: Stat[];
+}
+
+const {
+  headingPrefix,
+  headingCrossed,
+  headingReplacement,
+  body,
+  primaryCta,
+  primaryHref,
+  magneticNote,
+  stats,
+} = Astro.props;
+---
+
+<section class="hero container">
+  <div class="hero-text">
+    <h1>
+      {headingPrefix}
+      <span class="crossed-word">
+        {headingCrossed}
+        {/* Kinetic Red Cross-out */}
+        <svg class="svg-ink scroll-draw cross-out-svg" viewBox="0 0 100 30">
+          <path d="M0,20 L30,5 L70,25 L100,5" />
+        </svg>
+        {/* Human Correction */}
+        <span class="vandalism hero-replacement">{headingReplacement}</span>
+      </span>
+    </h1>
+    <p class="hero-body">{body}</p>
+
+    <div class="hero-cta-wrapper">
+      <a href={primaryHref} class="btn-main">{primaryCta}</a>
+
+      {/* Magnetic Pricing Note */}
+      <div class="magnetic hero-magnetic-note">
+        <div class="vandalism hero-note-inner">
+          <svg class="svg-ink scroll-draw hero-note-arrow" viewBox="0 0 80 50">
+            <path d="M10,40 Q40,10 70,25 M60,15 L70,25 L55,35" />
+          </svg>
+          {magneticNote}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    {stats.map((stat) => (
+      <div
+        class={`stat-polaroid ${stat.position}`}
+        style={`transform: ${stat.rotation};${stat.bg ? ` background: ${stat.bg};` : ""}`}
+      >
+        <div class="tape" style={stat.tape.position + ` width: ${stat.tape.width}; height: ${stat.tape.height};`} />
+        {stat.emoji} {stat.label}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: var(--section-padding);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    text-wrap: balance;
+    position: relative;
+  }
+
+  .crossed-word {
+    position: relative;
+    display: inline-block;
+    color: var(--text-muted);
+  }
+
+  .cross-out-svg {
+    top: 50%;
+    left: -10%;
+    width: 120%;
+    height: 30px;
+    transform: translateY(-50%);
+  }
+
+  .hero-replacement {
+    top: -45px;
+    right: -25px;
+    transform: rotate(6deg);
+    font-size: 4.5rem;
+  }
+
+  .hero-body {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-cta-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-top: 20px;
+  }
+
+  .hero-magnetic-note {
+    position: absolute;
+    top: -15px;
+    right: -220px;
+  }
+
+  .hero-note-inner {
+    position: relative;
+    transform: rotate(-6deg);
+    display: flex;
+    align-items: center;
+    width: 250px;
+  }
+
+  .hero-note-arrow {
+    width: 50px;
+    height: 30px;
+    position: relative;
+    top: 10px;
+    transform: scaleX(-1);
+  }
+
+  /* ---- Polaroid Stat Cards ---- */
+  .hero-stats {
+    position: relative;
+  }
+
+  .stat-polaroid {
+    background: var(--ui-white);
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    border: 1px solid var(--ui-gray);
+    font-weight: 600;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+  }
+  .stat-polaroid:hover {
+    transform: translateY(-10px) rotateX(10deg);
+    z-index: 50;
+  }
+
+  .stat-1 { top: 0; left: 20px; }
+  .stat-2 { top: 80px; right: 0px; }
+  .stat-3 { top: 160px; left: 60px; }
+  .stat-4 { bottom: -20px; right: 40px; }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero-stats {
+      min-height: 400px;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+    }
+    .hero-replacement {
+      font-size: 3rem;
+    }
+    .hero-magnetic-note {
+      display: none;
+    }
+  }
+</style>

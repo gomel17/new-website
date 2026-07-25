@@ -1,0 +1,99 @@
+---
+import type { Lang } from "~/data/navigation";
+import { headerLinks, headerActions } from "~/data/navigation";
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? "pl";
+const links = headerLinks[lang];
+const actions = headerActions[lang];
+---
+
+<header class="site-header container">
+  <a href={lang === "pl" ? "/" : `/${lang}`} class="logo">umowa.io</a>
+
+  <nav class="nav-links">
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+  </nav>
+
+  <div class="nav-actions">
+    <a href={actions.langToggle.href} class="lang-toggle">
+      {actions.langToggle.label}
+    </a>
+    <a href={actions.cta.href} class="btn-small">
+      {actions.cta.label}
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+    border-bottom: 1px solid var(--ui-gray);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+    color: var(--corp-navy);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .nav-links a {
+    color: var(--corp-navy);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover {
+    opacity: 1;
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .lang-toggle {
+    font-weight: 600;
+    color: var(--corp-navy);
+    text-decoration: none;
+  }
+
+  .btn-small {
+    border: 1px solid var(--corp-navy);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--corp-navy);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-small:hover {
+    background: var(--corp-navy);
+    color: var(--cloud-white);
+  }
+
+  @media (max-width: 900px) {
+    .nav-links,
+    .nav-actions {
+      display: none;
+    }
+  }
+</style>

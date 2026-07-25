@@ -1,0 +1,136 @@
+---
+interface BentoCard {
+  title: string;
+  body: string;
+  highlightText?: string;
+  vandalism?: {
+    text: string;
+    rotation: string;
+  };
+}
+
+interface Props {
+  heading: string;
+  cards: BentoCard[];
+}
+
+const { heading, cards } = Astro.props;
+
+/**
+ * Renders body text, optionally wrapping a substring in the yellow
+ * highlighter <span> for the wipe animation.
+ */
+function splitHighlight(body: string, highlight?: string) {
+  if (!highlight) return { before: body, hl: null, after: null };
+  const idx = body.indexOf(highlight);
+  if (idx === -1) return { before: body, hl: null, after: null };
+  return {
+    before: body.slice(0, idx),
+    hl: highlight,
+    after: body.slice(idx + highlight.length),
+  };
+}
+---
+
+<section class="bento-section container">
+  <h2>{heading}</h2>
+  <div class="bento-grid">
+    {cards.map((card) => {
+      const parts = splitHighlight(card.body, card.highlightText);
+      return (
+        <div class="bento-card">
+          <h3>
+            {card.title}
+            {/* Magnetic Vandalism Annotation (e.g. "USDT wspierane!") */}
+            {card.vandalism && (
+              <div class="magnetic bento-vandalism-anchor">
+                <div
+                  class="vandalism bento-vandalism-note"
+                  style={`transform: ${card.vandalism.rotation};`}
+                >
+                  {card.vandalism.text}
+                  <svg class="svg-ink scroll-draw bento-vandalism-arrow" viewBox="0 0 50 50">
+                    <path d="M25,5 L25,45 M15,35 L25,45 L35,35" />
+                  </svg>
+                </div>
+              </div>
+            )}
+          </h3>
+          <p>
+            {parts.hl ? (
+              <>
+                {parts.before}
+                <span class="highlight scroll-highlight">{parts.hl}</span>
+                {parts.after}
+              </>
+            ) : (
+              card.body
+            )}
+          </p>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .bento-section {
+    padding: var(--section-padding);
+  }
+
+  .bento-section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .bento-card {
+    background: var(--ui-white);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--ui-gray);
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    position: relative;
+  }
+
+  .bento-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    position: relative;
+  }
+
+  .bento-vandalism-anchor {
+    position: absolute;
+    right: 20px;
+    top: -10px;
+  }
+
+  .bento-vandalism-note {
+    position: relative;
+    width: 140px;
+    text-align: center;
+  }
+
+  .bento-vandalism-arrow {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto;
+    display: block;
+    transform: rotate(90deg);
+  }
+
+  @media (max-width: 900px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

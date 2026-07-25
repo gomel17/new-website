@@ -1,0 +1,177 @@
+---
+interface InvoiceRow {
+  label: string;
+  value: string;
+  highlight?: boolean;
+}
+
+interface Props {
+  invoiceLabel: string;
+  rows: InvoiceRow[];
+  totalLabel: string;
+  totalValue: string;
+  totalNote: string;
+  heading: string;
+  body: string;
+}
+
+const { invoiceLabel, rows, totalLabel, totalValue, totalNote, heading, body } =
+  Astro.props;
+---
+
+<section class="invoice-section container">
+  <div class="prop-block">
+    {/* Glassmorphic Invoice Mockup */}
+    <div class="prop-ui">
+      <div class="invoice-header">{invoiceLabel}</div>
+
+      {rows.map((row) => (
+        <div class="invoice-row">
+          <span>{row.label}</span>
+          {row.highlight ? (
+            <span class="highlight scroll-highlight">{row.value}</span>
+          ) : (
+            <span class="invoice-value">{row.value}</span>
+          )}
+        </div>
+      ))}
+
+      <div class="invoice-total">
+        <span>{totalLabel}</span>
+        <span class="total-value-wrapper">
+          {totalValue}
+          {/* Red Circle Annotation */}
+          <svg class="svg-ink scroll-draw circle-svg" viewBox="0 0 100 50">
+            <path d="M 50,5 C 85,5 95,20 95,25 C 95,35 80,45 50,45 C 15,45 5,35 5,25 C 5,10 30,5 50,5 Z" />
+          </svg>
+          {/* Magnetic "Twoja kasa!" Note */}
+          <div class="magnetic total-note-anchor">
+            <div class="vandalism total-note-inner">
+              {totalNote}
+              <svg class="svg-ink scroll-draw total-note-arrow" viewBox="0 0 100 100">
+                <path d="M90,10 Q50,40 10,90 M30,85 L10,90 L20,70" />
+              </svg>
+            </div>
+          </div>
+        </span>
+      </div>
+    </div>
+
+    {/* Value Proposition Text */}
+    <div class="prop-text">
+      <h2>{heading}</h2>
+      <p>{body}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .invoice-section {
+    padding: 20px 0 80px 0;
+  }
+
+  .prop-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .prop-ui {
+    background: var(--ui-white);
+    height: auto;
+    min-height: 300px;
+    border-radius: 16px;
+    border: 1px solid var(--ui-gray);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    position: relative;
+  }
+
+  .invoice-header {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--ui-gray);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+
+  .invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 15px;
+    font-weight: 500;
+  }
+
+  .invoice-value {
+    color: var(--text-dim);
+  }
+
+  .invoice-total {
+    border-top: 1px solid var(--ui-gray);
+    margin-top: 30px;
+    padding-top: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .total-value-wrapper {
+    position: relative;
+  }
+
+  .circle-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    width: 140%;
+    height: 180%;
+  }
+
+  .total-note-anchor {
+    position: absolute;
+    top: -30px;
+    right: -180px;
+  }
+
+  .total-note-inner {
+    transform: rotate(4deg);
+    width: 150px;
+    font-size: 1.5rem;
+  }
+
+  .total-note-arrow {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    left: -40px;
+    top: 10px;
+  }
+
+  .prop-text h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    text-wrap: balance;
+  }
+
+  .prop-text p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .prop-block {
+      grid-template-columns: 1fr;
+    }
+    .total-note-anchor {
+      display: none;
+    }
+  }
+</style>

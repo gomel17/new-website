@@ -1,0 +1,117 @@
+---
+interface Step {
+  number: number;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  heading: string;
+  steps: Step[];
+  cta: string;
+  ctaHref: string;
+}
+
+const { heading, steps, cta, ctaHref } = Astro.props;
+---
+
+<section class="how-it-works container">
+  <h2 class="how-heading">{heading}</h2>
+
+  <div class="step-list">
+    {/* The Continuous Red Thread SVG */}
+    <svg class="thread-svg svg-ink scroll-draw" viewBox="0 0 200 450" preserveAspectRatio="none">
+      <path d="M 150,50 C 50,100 0,150 100,200 C 200,250 150,300 50,350 C -50,400 150,450 150,450" />
+    </svg>
+
+    {steps.map((step) => (
+      <div class="step-item">
+        <h3>{step.number}. {step.title}</h3>
+        <p>{step.body}</p>
+      </div>
+    ))}
+
+    <div class="step-cta">
+      <a href={ctaHref} class="btn-main">{cta}</a>
+
+      {/* Smiley Face Doodle */}
+      <div class="magnetic smiley-anchor">
+        <div class="vandalism smiley-wrapper">
+          <svg class="svg-ink scroll-draw smiley-svg" viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="20" />
+            <circle cx="18" cy="20" r="2" fill="var(--sharpie-red)" />
+            <circle cx="32" cy="20" r="2" fill="var(--sharpie-red)" />
+            <path d="M 15,30 Q 25,40 35,30" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-it-works {
+    padding: var(--section-padding-lg);
+    position: relative;
+  }
+
+  .how-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .step-list {
+    max-width: 600px;
+    margin: 40px auto;
+    position: relative;
+  }
+
+  .thread-svg {
+    position: absolute;
+    top: 0;
+    left: -100px;
+    width: 200px;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .step-item {
+    background: var(--ui-white);
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid var(--ui-gray);
+    border-radius: 12px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .step-item h3 {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+  }
+
+  .step-cta {
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .smiley-anchor {
+    position: absolute;
+    right: 0;
+    top: 10px;
+  }
+
+  .smiley-wrapper {
+    transform: rotate(15deg);
+  }
+
+  .smiley-svg {
+    width: 50px;
+    height: 50px;
+  }
+</style>
